@@ -1,0 +1,81 @@
+{% extends 'base.html' %} {% block content %}
+
+<div
+    class="flex flex-col items-center justify-center min-h-screen bg-gray-100 w-full"
+>
+    <div class="!w-full max-w-md p-8 bg-white rounded-lg shadow-md">
+        <div class="flex items-center gap-2 mb-6 w-full">
+            <a
+                aria-label="Back"
+                href="/listBus"
+                class="text-blue-500 hover:text-blue-700"
+            >
+                <i class="bi bi-chevron-left"></i>
+            </a>
+            <h1 class="text-xl font-semibold text-gray-800">
+                Add Route for Bus No {{bus_no}} for route {{route}}
+            </h1>
+        </div>
+        {% for item in route_list %}
+        <div class="flex gap-5">
+            <input type="checkbox" class="checkbox" name="{{item.route}}" />
+            <label class="block text-sm font-medium text-gray-700"
+                >{{ item.route }}</label
+            >
+            <span class="" id="{{item.route}}_order"></span>
+        </div>
+        {% endfor %}
+        <div>
+            <button
+                onclick="pushData()"
+                class="w-full py-2 px-4 bg-blue-500 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75"
+            >
+                Add Route
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const checkboxes = document.querySelectorAll(".checkbox");
+    let selected_routes = [];
+    checkboxes.forEach((checkbox) => {
+        checkbox.addEventListener("change", (e) => {
+            const route = e.target.name;
+            const order = document.getElementById(`${route}_order`);
+            if (e.target.checked) {
+                selected_routes.push(route);
+                order.innerHTML = `${selected_routes.indexOf(route) + 1}`;
+            } else {
+                order.innerHTML = "";
+            }
+        });
+    });
+
+    function pushData() {
+        console.log(selected_routes);
+        const csrfToken = "{{ csrf_token }}";
+
+        fetch("{% url 'addsubroute' bus_no %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": csrfToken,
+            },
+            body: new URLSearchParams({
+                data: selected_routes,
+            }),
+        })
+            .then((response) => response.json())
+            .then((json) => {
+                if (json.status == "success") {
+                    window.location.href = "/subroutelist/{{bus_no}}/";
+                }
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+            });
+    }
+</script>
+
+{% endblock content %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex flex-col p-4 gap-4 mt-4">
+  <div class="flex items-center justify-between">
+    <div class="flex gap-2 items-center">
+      <a aria-label="Back" href="/">
+        <i class="bi bi-chevron-left"></i>
+      </a>
+      <h1 class="text-lg font-medium">Bus Route</h1>
+    </div>
+    <div>
+      <a href="/addBus" class="flex bg-blue-500 text-white items-center justify-center rounded-sm shadow-sm px-4 py-2">
+        <i class="bi bi-plus mr-2"></i>
+        <span>Add Bus Route</span>
+      </a>
+    </div>
+  </div>
+  <table class="table-auto w-full mt-4">
+    <thead>
+      <tr>
+        <th class="px-4 py-2">#</th>
+        <th class="px-4 py-2">Route</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in route %}
+      <tr class="border-t">
+        <th class="px-4 py-2">{{ forloop.counter }}</th>
+        <td class="px-4 py-2">{{ item.route }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

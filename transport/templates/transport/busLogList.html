@@ -1,0 +1,47 @@
+{% extends 'base.html' %} 
+{% block content %}
+<div class="flex flex-col p-4 gap-4 mt-4 bg-gray-50 rounded-lg shadow-md">
+  <div class="flex items-center justify-between mb-4">
+    <div class="flex gap-2 items-center">
+      <a aria-label="Back" href="/" class="text-blue-600 hover:text-blue-800">
+        <i class="bi bi-chevron-left"></i>
+      </a>
+      <h1 class="text-2xl font-semibold text-gray-800">
+        Bus Logs
+      </h1>
+    </div>
+    <div class="flex gap-4">
+      <form action="" method="post" class="flex gap-2">
+        {% csrf_token %}
+        <input type="number" class="p-2 border border-gray-300 rounded-md" placeholder="Bus Number" name="bus_no">
+        <a href="/addBusLog"
+          class="flex bg-blue-600 text-white items-center justify-center rounded-md shadow-md px-4 py-2 hover:bg-blue-700">
+          <i class="bi bi-plus mr-2"></i>
+          <span>Add Logs</span>
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <table class="w-full text-sm text-left text-gray-700 bg-white rounded-lg shadow-md">
+    <thead class="text-xs text-gray-600 uppercase bg-gray-200">
+      <tr>
+        <th class="px-6 py-3" scope="col">#</th>
+        <th class="px-6 py-3" scope="col">Bus</th>
+        <th class="px-6 py-3" scope="col">Entry</th>
+        <th class="px-6 py-3" scope="col">Exit</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in log %}
+      <tr class="border-b hover:bg-gray-100">
+        <th class="px-6 py-4" scope="row">{{forloop.counter}}</th>
+        <td class="px-6 py-4">{{item.bus}}</td>
+        <td class="px-6 py-4">{{item.entry}}</td>
+        <td class="px-6 py-4">{{item.exit}}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

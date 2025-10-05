@@ -1,0 +1,80 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="flex flex-col p-4 gap-6 mt-4 bg-gray-100">
+  <h1 class="text-3xl font-bold text-blue-800">Dashboard</h1>
+
+  <div class="flex flex-row gap-6 items-center justify-between">
+    <div
+      class="flex flex-col gap-3 items-center justify-center bg-blue-200 text-blue-900 hover:bg-blue-500 hover:text-white w-full rounded-lg shadow-md p-4"
+    >
+      <span class="font-bold text-lg">Total Buses</span>
+      <span class="text-xl">{{bus_count}}</span>
+    </div>
+    <div
+      class="flex flex-col gap-3 items-center justify-center bg-green-200 text-green-900 hover:bg-green-500 hover:text-white w-full rounded-lg shadow-md p-4"
+    >
+      <span class="font-bold text-lg">Total Staff</span>
+      <span class="text-xl">{{staff_count}}</span>
+    </div>
+    <div
+      class="flex flex-col gap-3 items-center justify-center bg-yellow-200 text-yellow-900 hover:bg-yellow-500 hover:text-white w-full rounded-lg shadow-md p-4"
+    >
+      <span class="font-bold text-lg">Seat Capacity</span>
+      <span class="text-xl">{% if seat_capacity.seat_capacity__sum %}{{seat_capacity.seat_capacity__sum}}{% else %}0{% endif %}</span>
+    </div>
+    <div
+      class="flex flex-col gap-3 items-center justify-center bg-red-200 text-red-900 hover:bg-red-500 hover:text-white w-full rounded-lg shadow-md p-4"
+    >
+      <span class="font-bold text-lg">Total Fuel Expenses (per month)</span>
+      <span class="text-xl">{% if total_fuel %}{{total_fuel}}{% else %}0{% endif %}</span>
+    </div>
+  </div>
+
+  <div>
+    <h1 class="text-2xl font-medium text-blue-800">Menu</h1>
+  </div>
+  
+  <div class="flex flex-row gap-4">
+    <a
+      href="/listBus"
+      class="flex flex-col gap-2 items-center justify-center bg-blue-200 text-blue-900 hover:bg-blue-500 hover:text-white w-32 h-32 rounded-lg shadow-md p-4"
+    >
+      <i class="bi bi-bus-front text-2xl"></i>
+      <p class="text-m">Buses</p>
+    </a>
+
+    <a
+      href="/listStaff"
+      class="flex flex-col gap-2 items-center justify-center bg-green-200 text-green-900 hover:bg-green-500 hover:text-white w-32 h-32 rounded-lg shadow-md p-4"
+    >
+      <i class="bi bi-people-fill text-2xl"></i>
+      <p class="text-m">Staff</p>
+    </a>
+
+    <a
+      href="/listBusFuel"
+      class="flex flex-col gap-2 items-center justify-center bg-yellow-200 text-yellow-900 hover:bg-yellow-500 hover:text-white w-32 h-32 rounded-lg shadow-md p-4"
+    >
+      <i class="bi bi-fuel-pump-fill text-2xl"></i>
+      <p class="text-m">Bus Fuel</p>
+    </a>
+
+    <a
+      href="/listBusLog"
+      class="flex flex-col gap-2 items-center justify-center bg-red-200 text-red-900 hover:bg-red-500 hover:text-white w-32 h-32 rounded-lg shadow-md p-4"
+    >
+      <i class="bi bi-substack text-2xl"></i>
+      <p class="text-m">Bus Logs</p>
+    </a>
+    
+    <a
+      href="/busRoute"
+      class="flex flex-col gap-2 items-center justify-center bg-purple-200 text-purple-900 hover:bg-purple-500 hover:text-white w-32 h-32 rounded-lg shadow-md p-4"
+    >
+      <i class="bi bi-map-fill text-2xl"></i>
+      <p class="text-m">Bus Route</p>
+    </a>
+  </div>
+</div>
+
+{% endblock content %}

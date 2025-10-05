@@ -1,0 +1,64 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="flex flex-col p-6 gap-6 mt-6 bg-white rounded-lg shadow-lg">
+  <div class="flex items-center justify-between mb-6">
+    <div class="flex gap-3 items-center">
+      <a aria-label="Back" href="/" class="text-blue-500 hover:text-blue-700">
+        <i class="bi bi-chevron-left"></i>
+      </a>
+      <h1 class="text-3xl font-bold text-gray-900">
+        Staff Details
+      </h1>
+    </div>
+    <div>
+      <a href="/addStaff"
+        class="flex bg-blue-500 text-white items-center justify-center rounded-md shadow-md px-5 py-3 hover:bg-blue-600">
+        <i class="bi bi-plus mr-2"></i>
+        <span>Add Staff</span>
+      </a>
+    </div>
+  </div>
+
+  <table class="w-full text-md text-left text-gray-900 border-collapse border border-gray-300">
+    <thead class="text-sm text-gray-700 uppercase bg-gray-200">
+      <tr>
+        <th class="px-6 py-4 border border-gray-300" scope="col" style="width: 5%;">#</th>
+        <th class="px-6 py-4 border border-gray-300" scope="col" style="width: 20%;">Name</th>
+        <th class="px-6 py-4 border border-gray-300" scope="col" style="width: 20%;">Contact</th>
+        <th class="px-6 py-4 border border-gray-300" scope="col" style="width: 20%;">Role</th>
+        <th class="px-6 py-4 border border-gray-300" scope="col" style="width: 25%;">Address</th>
+        <th class="px-6 py-4 border border-gray-300" scope="col" style="width: 10%;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in staff %}
+      <tr class="bg-white border-b hover:bg-gray-100 {% if forloop.counter0|divisibleby:2 %}bg-gray-50{% endif %}">
+        <th class="px-6 py-4 font-semibold text-gray-900 border border-gray-300" scope="row">{{forloop.counter}}</th>
+        <td class="px-6 py-4 border border-gray-300">{{item.name}}</td>
+        <td class="px-6 py-4 border border-gray-300">{{item.contact}}</td>
+        <td class="px-6 py-4 border border-gray-300">{{item.staff_type}}</td>
+        <td class="px-6 py-4 border border-gray-300">{{item.address}}</td>
+        <td class="px-6 py-4 flex justify-center items-center gap-3 border border-gray-300">
+          <a href="/deletestafflist/{{item.id}}" class="text-red-500 hover:text-red-700 border border-gray-300 p-2 rounded">
+            <i class="bi bi-trash3-fill text-2xl"></i>
+          </a>
+          <a href="/updatestafflist/{{item.id}}" class="text-yellow-500 hover:text-yellow-700 border border-gray-300 p-2 rounded">
+            <i class="bi bi-pencil-square text-2xl"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  tbody tr:nth-child(odd) {
+    background-color: #f9fafb; /* Light gray color for odd rows */
+  }
+  tbody tr:nth-child(even) {
+    background-color: #ffffff; /* White color for even rows */
+  }
+</style>
+
+{% endblock content %}

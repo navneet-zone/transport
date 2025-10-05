@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex flex-col p-4 gap-4 mt-4">
+  <div class="flex items-center justify-between">
+    <div class="flex gap-2 items-center">
+      <a aria-label="Back" href="/">
+        <i class="bi bi-chevron-left text-blue-500 text-2xl"></i>
+      </a>
+      <h1 class="text-2xl font-bold">Bus Route</h1>
+    </div>
+    <div class="flex gap-4">
+      <form method="get" class="flex items-center" action="/getRoute">
+        <input type="text" placeholder="Enter Route" class="border-2 border-gray-200 rounded-l-md p-2" name="route" list="routeslist">
+        <datalist id="routeslist">
+          {% for item in route %}
+            <option value="{{ item.route }}">{{ item.route }}</option>
+          {% endfor %}
+        </datalist>
+        <button class="bg-blue-500 text-white rounded-r-md p-2">
+          <i class="bi bi-arrow-right-circle-fill text-xl"></i>
+        </button>
+      </form>
+      <a href="/addBusRoute" class="flex bg-blue-500 text-white items-center justify-center rounded-md shadow-sm px-4 py-2">
+        <i class="bi bi-plus"></i>
+        <span class="ml-2">Add Bus Route</span>
+      </a>
+      <a href="/addRoute" class="flex bg-blue-500 text-white items-center justify-center rounded-md shadow-sm px-4 py-2">
+        <i class="bi bi-plus"></i>
+        <span class="ml-2">Add Route</span>
+      </a>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="flex mt-4">
+    <div class="w-3/4">
+      <table class="w-full text-sm text-left text-black border-collapse">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+          <tr>
+            <th class="px-6 py-3 border-b-2 border-gray-200" scope="col">#</th>
+            <th class="px-6 py-3 border-b-2 border-gray-200" scope="col">Bus</th>
+            <th class="px-6 py-3 border-b-2 border-gray-200" scope="col">Route</th>
+            <th class="px-6 py-3 border-b-2 border-gray-200" scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in busroute %}
+          <tr class="bg-white border-b hover:bg-gray-50">
+            <th class="px-6 py-4 border-b border-gray-200" scope="row">{{ forloop.counter }}</th>
+            <td class="px-6 py-4 border-b border-gray-200">{{ item.bus }}</td>
+            <td class="px-6 py-4 border-b border-gray-200">{{ item.route }}</td>
+            <td class="px-6 py-4 border-b border-gray-200 text-blue-500"><a href="{% url 'getsubroute' item.bus %}">SubRoute -></a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="w-1/4 pl-4">
+      <div class="flex flex-col bg-gray-100 p-4 rounded-md">
+        <span class="text-2xl font-bold mb-2">Routes</span>
+        {% for item in route %}
+        {% if not item.parent %} <div class="flex gap-2 mb-1">
+          <span>{{ forloop.counter }}.</span>
+          <span>{{item.route}} </span>
+        </div>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,227 @@
+{% extends 'base.html' %} {% block content %}
+
+<style>
+  .date {
+    color: white;
+    padding: 5px;
+    border-radius: 3px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 1em;
+    font-family: 'Arial', sans-serif;
+    min-width: 600px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    text-align: center; /* Center text inside the table */
+  }
+
+  thead tr {
+    background-color: #009879;
+    color: #ffffff;
+    text-align: center; /* Center text inside the header */
+    font-weight: bold;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    border: 1px solid #dddddd;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #dddddd;
+  }
+
+  tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+  }
+
+  tbody tr:last-of-type {
+    border-bottom: 2px solid #009879;
+  }
+
+  tbody tr.active-row {
+    font-weight: bold;
+    color: #009879;
+  }
+
+  #SortFormContainer {
+    border: none;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  #SortFormContainer::backdrop {
+    backdrop-filter: blur(5px);
+  }
+
+  #SortForm>* {
+    display: block;
+  }
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-right {
+    display: flex;
+    gap: 10px;
+  }
+
+  .header-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #007bff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+  }
+
+  .header-button:hover {
+    background-color: #0056b3;
+  }
+
+  .header-button i {
+    margin-right: 5px;
+  }
+</style>
+
+<dialog id="SortFormContainer">
+  <div class="card-header flex justify-between items-center">
+    <span class="text-lg font-medium">Sort By</span>
+    <button onclick="ShowHideForm()" class="text-red-500 hover:text-red-700">
+      <i class="bi bi-x-circle-fill"></i>
+    </button>
+  </div>
+  <div class="card-body p-4">
+    <form action="/listBus/" id="SortForm" method="post">
+      {% csrf_token %}
+      <div class="mb-4">
+        <label for="att" class="block text-sm font-medium text-gray-700">Attribute</label>
+        <select class="form-select form-select-sm mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" aria-label="Small select example" name="attribute" id="att" required>
+          <option value="" selected>Select</option>
+          <option value="permit">Permit</option>
+          <option value="fitness">Fitness</option>
+          <option value="insurance">Insurance</option>
+          <option value="road_tax">Road Tax</option>
+          <option value="pollution">Pollution</option>
+        </select>
+      </div>
+      <div class="flex justify-end">
+        <input type="submit" value="Sort" class="btn btn-primary mt-2 bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-700" />
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<div class="flex flex-col p-2 gap-2 mt-2">
+  <div class="header-container">
+    <div class="header-left">
+      <a aria-label="Back" href="/"><i class="bi bi-chevron-left"></i></a>
+      <h1 class="text-lg font-medium">Buses</h1>
+      <button id="filter-btn" onclick="ShowHideForm()" class="header-button">
+        <i class="bi bi-sort-up-alt"></i> Sort
+      </button>
+    </div>
+    <div class="header-right">
+      <a href="/addBus" class="header-button">
+        <i class="bi bi-plus"></i> Add Bus
+      </a>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Bus No.</th>
+        <th scope="col">Vehicle No.</th>
+        <th scope="col">Driver</th>
+        <th scope="col">Helper</th>
+        <th scope="col">Seat Capacity</th>
+        <th scope="col">Permit</th>
+        <th scope="col">Fitness</th>
+        <th scope="col">Insurance</th>
+        <th scope="col">Road Tax</th>
+        <th scope="col">Pollution</th>
+        <th scope="col">Service Due</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in bus %}
+      <tr class="border-b-gray-200 border-b-2">
+        <th scope="row">{{forloop.counter}}</th>
+        <td>{{item.bus_no}}</td>
+        <td>{{item.vehicle_no}}</td>
+        <td>{{item.driver}}</td>
+        <td>{{item.helper}}</td>
+        <td>{{item.seat_capacity}}</td>
+        <td class="date">{{item.permit}}</td>
+        <td class="date">{{item.fitness}}</td>
+        <td class="date">{{item.insurance}}</td>
+        <td class="date">{{item.road_tax}}</td>
+        <td class="date">{{item.pollution}}</td>
+        <td>{{item.service_due}}</td>
+        <td>
+          <a href="/deletebuslist/{{item.id}}" type="button" class="btn btn-outline-danger margian me-2 btn-sm">
+            <i class="bi bi-trash3-fill"></i>
+          </a>
+          <a href="/updatebuslist/{{item.id}}" type="button" class="btn btn-outline-warning margian me-2 btn-sm">
+            <i class="bi bi-pencil-square"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const permit = [...document.getElementsByClassName("date")];
+
+  permit.forEach((element) => {
+    const permitDate = new Date(element.innerText);
+    const today = new Date();
+
+    const date30DaysAfter = new Date(today);
+    date30DaysAfter.setDate(today.getDate() + 90);
+
+    if (permitDate < today) {
+      element.style.background = "red";
+    } else if (permitDate < date30DaysAfter) {
+      element.style.background = "gray";
+    } else {
+      element.style.background = "green";
+    }
+  });
+
+  var SORT_FORM_STATUS = false;
+  const SortForm = document.getElementById('SortFormContainer');
+
+  function ShowHideForm() {
+    if (SORT_FORM_STATUS) {
+      SORT_FORM_STATUS = false;
+      SortForm.showModal()
+    } else {
+      SORT_FORM_STATUS = true;
+      SortForm.close()
+    }
+  }
+</script>
+{% endblock content %}

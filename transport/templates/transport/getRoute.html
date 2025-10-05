@@ -1,0 +1,45 @@
+{% extends 'base.html' %} {% block content %}
+<div class="flex flex-col p-2 gap-2 mt-2">
+  <div class="flex items-center justify-between ">
+    <div class="flex gap-1 items-center">
+      <a aria-label="Back" href="/"><i class="bi bi-chevron-left"></i></a>
+      <h1 class="text-lg font-medium	">
+        Buses for {{route}}
+      </h1>
+    </div>
+    <form method="get" class="flex justify-center" action="/getRoute">
+        <input type="text" placeholder="Enter Route" class="border-2 border-gray-200 rounded-md" name="route" list="routeslist">
+        <datalist id="routeslist">
+          {% for item in routes %}
+            <option value="{{ item.route }}">{{ item.route }}</option>
+          {% endfor %}
+        </datalist>
+
+        <button class="bg-blue-500 rounded-r-sm"><i class="bi bi-arrow-right-circle-fill text-white text-xl p-1"></i></button>
+      </form>
+  </div>
+
+  <table class="w-full text-sm text-left text-black">
+    <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+      <tr>
+        <th class="px-6 py-3" scope="col">#</th>
+        <th class="px-6 py-3" scope="col">Bus</th>
+        <th class="px-6 py-3" scope="col">Helper</th>
+        <th class="px-6 py-3" scope="col">Contact</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in busroute %}
+      <tr>
+        <th class="px-6 py-4" scope="row">{{forloop.counter}}</th>
+        <td class="px-6 py-4">{{item.bus.bus_no}}</td>
+        <td class="px-6 py-4">{{item.bus.helper}}</td>
+        <td class="px-6 py-4">{{item.bus.helper.contact}}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+
+{% endblock content %}

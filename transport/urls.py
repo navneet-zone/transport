@@ -1,0 +1,32 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='home'),
+    path('addBus/', views.addBus, name='addbus'),
+    path('addStaff/', views.addStaff, name='addstaff'),
+    path('listStaff/', views.getAllStaff, name='getallstaff'),
+    path('listBus/', views.getAllBus, name='getallbus'),
+    path('addBusFuel/', views.addBusFuel, name='addbusfuel'),
+    path('addBusLog/', views.addBusLog, name='addbuslog'),
+    path('addRoute/', views.addRoute, name='addroute'),
+    path('addBusRoute/', views.addBusRoute, name='addbsroute'),
+    path('listBusFuel/', views.getAllBusFuel, name='getallbusfuel'),
+    path('listBusLog/', views.getAllBusLog, name='getallbuslog'),
+    path('route/', views.getAllRoute, name='getallroute'),
+    path('subroutelist/<int:bus_no>/', views.getSubRoute, name='getsubroute'),
+    path('addsubroute/<int:bus_no>/', views.addSubRoute, name='addsubroute'),
+    path('busRoute/', views.getAllBusRoute, name='getallbusroute'),
+    path('registerStaff/', views.registerStaff, name='registerstaff'),
+    path('loginStaff/', views.loginStaff, name='loginstaff'),
+    path('logoutStaff/', views.staffLogout, name='logoutstaff'),
+    path('deletestafflist/<int:pk>/', views.deletestaff, name='deletestaff'),
+    path('updatestafflist/<int:pk>/', views.updatestaff, name='updatestaff'),
+    path('updatebuslist/<int:pk>/', views.updatebus, name="updatebus"),
+    path('deletebuslist/<int:pk>/', views.deletebus, name="deletebus"),
+    path('uploadBus/', views.uploadbulkBus, name='uploadbus'),
+    path('uploadStaff/', views.uploadbulkStaff, name='uploadstaff'),
+    path('uploadRoute/', views.uploadbulkRoute, name='uploadroute'),
+    path('uploadBusRoute/', views.uploadbulkBusRoute, name='uploadbusroute'),
+    path('getRoute/', views.getRoute, name='getroute'),
+]

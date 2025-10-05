@@ -1,0 +1,45 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="flex flex-col p-4 gap-4 mt-4 bg-gray-50 rounded-lg shadow-lg">
+  <div class="flex items-center justify-between">
+    <div class="flex gap-2 items-center">
+      <a aria-label="Back" href="/" class="text-blue-600 hover:text-blue-800"><i class="bi bi-chevron-left"></i></a>
+      <h1 class="text-2xl font-semibold text-gray-800">
+        Bus Fuel
+      </h1>
+    </div>
+    <div class="flex gap-2">
+      <a href="/addBusFuel"
+        class="flex bg-blue-600 text-white items-center justify-center rounded-md shadow-md px-4 py-2 hover:bg-blue-700">
+        <i class="bi bi-plus"></i>
+        <span class="ml-2">Add Fuel</span>
+      </a>
+    </div>
+  </div>
+
+  <table class="w-full text-sm text-left text-gray-800 bg-white rounded-lg shadow-md">
+    <thead class="text-xs text-gray-700 uppercase bg-gray-200">
+      <tr>
+        <th class="px-6 py-3" scope="col">#</th>
+        <th class="px-6 py-3" scope="col">Bus</th>
+        <th class="px-6 py-3" scope="col">Quantity</th>
+        <th class="px-6 py-3" scope="col">Distance</th>
+        <th class="px-6 py-3" scope="col">Date</th>
+        <th class="px-6 py-3" scope="col">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in fuel %}
+      <tr class="border-b hover:bg-gray-100">
+        <th class="px-6 py-4 font-medium text-gray-900" scope="row">{{forloop.counter}}</th>
+        <td class="px-6 py-4">{{item.bus}}</td>
+        <td class="px-6 py-4">{{item.quantity}}</td>
+        <td class="px-6 py-4">{{item.distance}}</td>
+        <td class="px-6 py-4">{{item.date}}</td>
+        <td class="px-6 py-4">{{item.amount}}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

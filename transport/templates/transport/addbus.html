@@ -1,0 +1,28 @@
+{% extends 'base.html' %} {% block content %}
+<div class="flex flex-col items-center justify-center h-[92vh] bg-gray-100">
+  <div class="w-3/4 flex flex-col items-center justify-center gap-4 p-4 bg-white rounded-lg shadow-lg">
+    <div class="w-full flex items-center gap-1">
+      <a aria-label="Back" href="/listBus" class="text-blue-500 hover:text-blue-700">
+        <i class="bi bi-chevron-left text-2xl"></i>
+      </a>
+      <div class="flex gap-1 items-center justify-center w-full">
+        <h1 class="text-xl font-semibold text-gray-800">Add Bus</h1>
+      </div>
+    </div>
+    <div class="w-full p-4 border border-gray-300 rounded-lg bg-white shadow-md">
+      <form class="row g-3" method="POST">
+        {% csrf_token %}
+        {% for item in form %}
+        <div class="col-md-4 mb-2">
+          <label for="{{ item.id_for_label }}" class="form-label text-gray-700 font-medium">{{ item.label }}</label>
+          {{ item }}
+        </div>
+        {% endfor %}
+        <div class="col-12 w-100">
+          <button type="submit" class="btn btn-primary w-100 bg-blue-500 hover:bg-blue-700 text-white py-2 rounded-lg">Add Bus</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock content %}

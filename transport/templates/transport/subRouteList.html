@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex flex-col p-4 gap-4 mt-4">
+  <div class="flex items-center justify-between">
+    <div class="flex gap-2 items-center">
+      <a aria-label="Back" href="/">
+        <i class="bi bi-chevron-left text-blue-500 text-2xl"></i>
+      </a>
+      <h1 class="text-2xl font-bold">Bus Sub Route</h1>
+    </div>
+    {% if stop|length == 0 %}
+    <div class="flex gap-4">
+
+      <a href="{% url 'addsubroute' bus_no %}" class="flex bg-blue-500 text-white items-center justify-center rounded-md shadow-sm px-4 py-2">
+        <i class="bi bi-plus"></i>
+        <span class="ml-2">Add Bus Sub Route for {{bus_no}}</span>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="flex mt-4">
+    <div class="w-full">
+        <section class="w-full flex justify-center">
+            <svg width="300" height="{{ len }}" viewBox="0 0 300 {{ len }}" class="p-2">
+              <!-- Vertical Line -->
+              <line x1="100" y1="0" x2="100" y2="{{ len }}" stroke="black" stroke-width="2"/>
+
+              <!-- Stops -->
+              {% for loc in stop %}
+                <!-- Red Circle -->
+                <circle cx="100" cy="{{loc.y}}" r="5" fill="red"/>
+
+                <!-- Text next to the circle -->
+                <text x="120" y="{{ loc.y }}" dominant-baseline="middle" class="text-xl">{{ loc.name }}</text>
+              {% endfor %}
+            </svg>
+          </section>
+    </div>
+
+    <div class="w-full">
+
+
+  </div>
+</div>
+{% endblock content %}

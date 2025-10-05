@@ -1,0 +1,4 @@
+http://127.0.0.1:8000/uploadStaff/
+http://127.0.0.1:8000/uploadBus/
+http://127.0.0.1:8000/uploadRoute/
+http://127.0.0.1:8000/uploadBusRoute/
